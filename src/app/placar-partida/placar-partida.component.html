@@ -1,0 +1,52 @@
+<div class="placar-card">
+
+  <h2>
+    {{ nomeTimeA | uppercase }}
+    vs
+    {{ nomeTimeB | uppercase }}
+  </h2>
+
+  <div class="placar">
+
+    <span>{{ placarA }}</span>
+
+    <span> x </span>
+
+    <span>{{ placarB }}</span>
+
+  </div>
+
+  <button
+    (click)="adicionarGolA()"
+    [disabled]="jogoFinalizado">
+
+    Gol Time A
+
+  </button>
+
+  <button
+    (click)="adicionarGolB()"
+    [disabled]="jogoFinalizado">
+
+    Gol Time B
+
+  </button>
+
+  <button
+    *ngIf="!jogoFinalizado"
+    (click)="finalizarPartida()"
+    class="btn-apitar">
+
+    Apitar Final
+
+  </button>
+
+  <div
+    *ngIf="jogoFinalizado"
+    class="resultado-final">
+
+    <h3>{{ mensagemFinal }}</h3>
+
+  </div>
+
+</div>
